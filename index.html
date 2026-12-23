@@ -61,6 +61,11 @@
       <div class="bar-row"><span class="bar-l">before</span><span class="bar"><i style="--w:100%"></i></span><span class="bar-v">138.36 s/step</span></div>
       <div class="bar-row hot"><span class="bar-l">after</span><span class="bar"><i style="--w:11.9%"></i></span><span class="bar-v">16.48 s/step</span></div>
       <p class="term-res"><b>8.4&times;</b> faster per step</p>
+
+      <p class="term-h">Training on the GPU <span>GTX 1050 Ti</span></p>
+      <div class="bar-row"><span class="bar-l">CPU</span><span class="bar"><i style="--w:100%"></i></span><span class="bar-v">17.24 s/step</span></div>
+      <div class="bar-row hot"><span class="bar-l">GPU</span><span class="bar"><i style="--w:41.5%"></i></span><span class="bar-v">7.16 s/step</span></div>
+      <p class="term-res"><b>2.4&times;</b> faster than the CPU path</p>
     </div>
     <figcaption class="term-foot">Measured on the dev machine. Your numbers depend on your hardware and model.</figcaption>
   </figure>
@@ -74,7 +79,7 @@
   <div class="sec-head">
     <p class="num">01</p>
     <h2>Numbers from<br>a 4 GB card.</h2>
-    <p class="sec-sub">Not a flagship. A GTX 1050 Ti. These are the two results we have measured and saved.</p>
+    <p class="sec-sub">Not a flagship. A GTX 1050 Ti. These are the results we have measured and saved.</p>
   </div>
   <div class="stats">
     <div class="stat">
@@ -86,6 +91,11 @@
       <p class="stat-n">8.4<span>&times;</span></p>
       <p class="stat-t">Faster CPU training steps</p>
       <p class="stat-d">QLoRA fine-tuning went from <span class="mono">138.36</span> s to <span class="mono">16.48</span> s per step with the faster CPU kernels.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-n">2.4<span>&times;</span></p>
+      <p class="stat-t">Faster GPU training</p>
+      <p class="stat-d">Keeping training on a 4 GB GTX 1050 Ti took a step from <span class="mono">17.24</span> s on the CPU path to <span class="mono">7.16</span> s.</p>
     </div>
   </div>
 </section>
