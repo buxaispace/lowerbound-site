@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lowerbound: More performance. Same hardware.</title>
+<meta name="description" content="Lowerbound is a Windows app that makes local AI and games run better on the GPU you already own. Built and tested on a GTX 1050 Ti 4 GB. Runs on your PC, no account.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lowerbound.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lowerbound">
+<meta property="og:title" content="Lowerbound: More performance. Same hardware.">
+<meta property="og:description" content="Local AI, game boosts and model tools for Windows. Built and tested on a GTX 1050 Ti 4 GB.">
+<meta property="og:url" content="https://lowerbound.xyz/">
+<meta property="og:image" content="https://lowerbound.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Astro_buxai">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Lowerbound home"><span class="brand-mark" aria-hidden="true"></span>LOWERBOUND</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#bench">Benchmarks</a>
+    <a href="#features">Features</a>
+    <a href="#editions">Free vs Pro</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-sm" data-itch href="https://buxaispace.itch.io/lowerbound">Download</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <p class="kicker"><span>Windows 10 / 11</span><span>Runs locally</span><span>No account</span></p>
+    <h1>More performance.<br><span class="h1-red">Same hardware.</span></h1>
+  <div class="hero-copy">
+    <p class="lede">Lowerbound makes local AI and games run better on the GPU you already own. It was built and tested on a GTX 1050 Ti with 4 GB of VRAM, so older cards come first.</p>
+    <div class="cta">
+      <a class="btn btn-lg" data-itch href="https://buxaispace.itch.io/lowerbound">Download Free<span aria-hidden="true"> &darr;</span></a>
+      <a class="btn btn-lg btn-ghost" href="#editions">Free vs Pro</a>
+    </div>
+    <p class="fine">Free is free. No subscription. Your chats and files stay on your machine.</p>
+  </div>
+
+  <figure class="term" aria-label="Benchmark readout from a GTX 1050 Ti">
+    <div class="term-bar"><span>lb bench</span><span>GTX 1050 Ti &middot; 4 GB</span></div>
+    <div class="term-body">
+      <p class="term-h">MoE hot-expert VRAM pinning <span>OLMoE 1B-7B</span></p>
+      <div class="bar-row"><span class="bar-l">baseline</span><span class="bar"><i style="--w:64.4%"></i></span><span class="bar-v">15.9 tok/s</span></div>
+      <div class="bar-row hot"><span class="bar-l">pinned</span><span class="bar"><i style="--w:100%"></i></span><span class="bar-v">24.7 tok/s</span></div>
+      <p class="term-res"><b>+55.4%</b> generation speed</p>
+
+      <p class="term-h">Training, faster CPU kernels <span>QLoRA</span></p>
+      <div class="bar-row"><span class="bar-l">before</span><span class="bar"><i style="--w:100%"></i></span><span class="bar-v">138.36 s/step</span></div>
+      <div class="bar-row hot"><span class="bar-l">after</span><span class="bar"><i style="--w:11.9%"></i></span><span class="bar-v">16.48 s/step</span></div>
+      <p class="term-res"><b>8.4&times;</b> faster per step</p>
+    </div>
+    <figcaption class="term-foot">Measured on the dev machine. Your numbers depend on your hardware and model.</figcaption>
+  </figure>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <span>LOCAL AI</span><span>SPEED TUNER</span><span>MOE PINNING</span><span>GAME BOOST</span><span>TRAINING</span><span>COMPRESSION</span><span>BRING YOUR OWN MEDIA MODEL</span><span>UNDO EVERYTHING</span>
+</div>
+
+<section class="sec" id="bench">
+  <div class="sec-head">
+    <p class="num">01</p>
+    <h2>Numbers from<br>a 4 GB card.</h2>
+    <p class="sec-sub">Not a flagship. A GTX 1050 Ti. These are the two results we have measured and saved.</p>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-n">+55.4<span>%</span></p>
+      <p class="stat-t">MoE generation speed</p>
+      <p class="stat-d">Hot-expert VRAM pinning on OLMoE 1B-7B. <span class="mono">24.7</span> tok/s pinned vs <span class="mono">15.9</span> baseline. Keeps the most-used experts in VRAM and moves cold ones to RAM.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-n">8.4<span>&times;</span></p>
+      <p class="stat-t">Faster CPU training steps</p>
+      <p class="stat-d">QLoRA fine-tuning went from <span class="mono">138.36</span> s to <span class="mono">16.48</span> s per step with the faster CPU kernels.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="sec-head">
+    <p class="num">02</p>
+    <h2>What it does.</h2>
+  </div>
+  <div class="feats">
+    <article class="feat">
+      <h3><span class="fi">A</span>Local AI</h3>
+      <ul>
+        <li>Chat with GGUF models on your own PC.</li>
+        <li>Local AI Server shares your model with other apps through OpenAI- and Ollama-style addresses.</li>
+        <li>Download models straight from Hugging Face.</li>
+        <li>Memory Fit loads the model for real and finds how much of it, and how much chat memory, fits on your card.</li>
+        <li>AI Benchmark times prompt reading and answer writing, next to your last run.</li>
+      </ul>
+    </article>
+    <article class="feat">
+      <h3><span class="fi">B</span>Faster models</h3>
+      <ul>
+        <li>Speed Tuner tries the placements that fit your card, compact chat memory and speculative decoding, then keeps the fastest.</li>
+        <li>MoE hot-expert pinning keeps the experts a Mixture-of-Experts model uses most in VRAM. <b class="mono">+55.4%</b> on OLMoE 1B-7B.</li>
+        <li>Model Compressor <span class="tag">Pro</span> makes smaller copies and measures the quality each one loses and how fast it runs.</li>
+        <li>AI Model Optimizer <span class="tag">Pro</span> makes a copy sized to fit your card and checks that it loads and answers.</li>
+      </ul>
+    </article>
+    <article class="feat">
+      <h3><span class="fi">C</span>Games</h3>
+      <ul>
+        <li>Boost Games finds installed games from Steam, Epic, Xbox, GOG, Riot, EA, Ubisoft and more, puts them on the fast GPU and gives them priority. It reverts when the game exits.</li>
+        <li>VR preset for SteamVR and Virtual Desktop.</li>
+        <li>Per-game settings with a backup and one-click revert.</li>
+        <li>Fake DLSS and Frame Gen <span class="tag">Pro</span> let games that use DLSS run FSR 3.1 or XeSS upscaling and FSR 3 frame generation on GTX cards.</li>
+        <li>Fake-RT <span class="tag">Pro</span> <span class="tag tag-x">Experimental</span> is a ray-tracing layer for cards without RT cores.</li>
+        <li class="note">Fake DLSS and Fake-RT are for single-player games only. They refuse games with kernel anti-cheat.</li>
+      </ul>
+    </article>
+    <article class="feat">
+      <h3><span class="fi">D</span>Training <span class="tag">Pro</span></h3>
+      <ul>
+        <li>QLoRA fine-tuning on your own examples (.jsonl), with rank, learning rate and passes in the UI.</li>
+        <li>Modes for small cards: Layer-Streamed (4 GB) and Sparse MoE (Hot Experts).</li>
+        <li>Checkpoints and resume, so a stopped run can continue.</li>
+        <li>One-click merged .gguf export.</li>
+      </ul>
+    </article>
+    <article class="feat">
+      <h3><span class="fi">E</span>Media</h3>
+      <ul>
+        <li>Bring your own image or video model, GGUF or safetensors.</li>
+        <li>Detects your GPU and picks settings for its VRAM, from 4 GB cards up.</li>
+        <li>Fast step-cache, and a crisp text overlay for exact words on the result.</li>
+        <li class="note">No models are included. Their own licenses apply.</li>
+      </ul>
+    </article>
+    <article class="feat">
+      <h3><span class="fi">F</span>PC and code</h3>
+      <ul>
+        <li>PC Checkup finds memory hogs, busy background apps, startup apps and a full drive.</li>
+        <li>Optimize PC switches Windows to the High performance power plan.</li>
+        <li>Graphics card check shows temperature, driver and Game Mode.</li>
+        <li>Code Optimizer scans for slow spots. Automatic fixes are <span class="tag">Pro</span>.</li>
+        <li>Health Check confirms every part of Lowerbound works and saves a report.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec sec-ed" id="editions">
+  <div class="sec-head">
+    <p class="num">03</p>
+    <h2>Free checks and<br>speeds up.<br><span class="h1-red">Pro makes<br>new things.</span></h2>
+  </div>
+  <div class="ed-grid">
+    <div class="ed">
+      <p class="ed-name">Free</p>
+      <p class="ed-price mono">$0</p>
+      <p class="ed-d">A real app, not a demo. Measures, checks and speeds up what you already have.</p>
+      <a class="btn" data-itch href="https://buxaispace.itch.io/lowerbound">Download Free</a>
+    </div>
+    <div class="ed ed-pro">
+      <p class="ed-name">Pro</p>
+      <p class="ed-price mono" data-pro-status>Coming soon</p>
+      <p class="ed-d">Adds the maker tools: smaller models, trained models, fixed code and tuned graphics.</p>
+      <a class="btn btn-ghost" href="#table">See what's in Pro</a>
+    </div>
+  </div>
+
+  <table class="cmp" id="table">
+    <caption class="sr">Free vs Pro feature comparison</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col" class="pro-col">Pro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PC Checkup, Health Check, Optimize PC</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">Local AI chat, Local AI Server, Hugging Face downloads</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">AI Benchmark, Memory Fit, Speed Tuner</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">MoE hot-expert VRAM pinning</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">Boost Games, VR preset, per-game settings</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">Media with your own image or video model</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">Code Optimizer scan</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+      <tr><th scope="row">Model Compressor, KL mixed-bit quant</th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">AI Model Optimizer (fit-to-VRAM copy)</th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">Training (QLoRA), merged GGUF export</th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">Automatic code fixes</th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">NVIDIA graphics card tuning</th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">Fake DLSS + Frame Gen</th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">Fake-RT <span class="tag tag-x">Experimental</span></th><td class="n">&ndash;</td><td class="y p">&#9632;</td></tr>
+      <tr><th scope="row">Undo, for every feature</th><td class="y">&#9632;</td><td class="y">&#9632;</td></tr>
+    </tbody>
+  </table>
+  <p class="legend mono"><span class="y">&#9632;</span> included &nbsp;&nbsp; <span class="n">&ndash;</span> not included &nbsp;&nbsp; Undo is never locked in either edition.</p>
+</section>
+
+<section class="sec" id="specs">
+  <div class="sec-head">
+    <p class="num">04</p>
+    <h2>System<br>requirements.</h2>
+  </div>
+  <dl class="specs">
+    <div><dt>OS</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+    <div><dt>Graphics</dt><dd>A Vulkan-capable GPU for AI on the graphics card. Without one, AI still runs on the CPU. NVIDIA is needed for the CUDA paths and NVIDIA driver tuning.</dd></div>
+    <div><dt>Tested on</dt><dd>GTX 1050 Ti 4 GB</dd></div>
+    <div><dt>Models</dt><dd>Not included. Download GGUF models from Hugging Face inside the app, or bring your own.</dd></div>
+    <div><dt>Internet</dt><dd>Only to download models and, the first time, the Fake DLSS / Frame Gen / DXVK packages from GitHub.</dd></div>
+    <div><dt>Command line</dt><dd><span class="mono">lb.exe</span> ships next to the app.</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sec-head">
+    <p class="num">05</p>
+    <h2>FAQ.</h2>
+  </div>
+  <div class="faq">
+    <details open><summary>Is it a subscription?</summary><p>No. Free is free, and Pro is a one-time purchase.</p></details>
+    <details><summary>Does it send my data anywhere?</summary><p>Models run on your PC. It only goes online to download models or game-boost packages you ask for.</p></details>
+    <details><summary>Will it get me banned?</summary><p>Fake DLSS and Fake-RT refuse games with kernel anti-cheat. Use them on single-player games only.</p></details>
+    <details><summary>Can I undo changes?</summary><p>Yes. Undo works in both editions, and game boosts revert when the game exits.</p></details>
+    <details><summary>Does it work on old GPUs?</summary><p>It was built and tested on a GTX 1050 Ti 4 GB.</p></details>
+    <details><summary>Are AI models included?</summary><p>No. You download or bring your own, and each model's license applies.</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Same PC.<br>More out of it.</h2>
+  <a class="btn btn-lg btn-dark" data-itch href="https://buxaispace.itch.io/lowerbound">Download Free<span aria-hidden="true"> &darr;</span></a>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="mono">LOWERBOUND &middot; by <a href="https://buxai.space" rel="noopener">buxai.space</a> &middot; <a href="https://x.com/Astro_buxai" rel="noopener">@Astro_buxai</a></p>
+  <p class="foot-c">Built with llama.cpp (MIT) and stable-diffusion.cpp (MIT). Fake DLSS and Frame Gen download OptiScaler, and the DX12 bridge downloads vkd3d-proton, from their official GitHub releases.</p>
+</footer>
+</body>
+</html>
