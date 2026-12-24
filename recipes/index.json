@@ -1,0 +1,247 @@
+[
+  {
+    "id": "rust-fast-iteration",
+    "name": "Rust fast iteration profile",
+    "version": 1,
+    "kind": "build",
+    "tags": [
+      "rust",
+      "cargo",
+      "windows",
+      "cpu"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": null,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "CARGO_INCREMENTAL": "1",
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+      "CARGO_PROFILE_RELEASE_LTO": "false",
+      "CARGO_PROFILE_RELEASE_OPT_LEVEL": "2"
+    },
+    "source": "builtin",
+    "notes": "Trades peak code quality for rebuild latency; use `lb cargo build --profile fast`."
+  },
+  {
+    "id": "rust-ship-release",
+    "name": "Rust ship profile",
+    "version": 1,
+    "kind": "build",
+    "tags": [
+      "rust",
+      "cargo",
+      "release"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": null,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1",
+      "CARGO_PROFILE_RELEASE_LTO": "thin"
+    },
+    "source": "builtin",
+    "notes": "Slow to build, fastest to run. Use for anything measured."
+  },
+  {
+    "id": "rust-avx2-native",
+    "name": "Rust AVX2 native codegen",
+    "version": 1,
+    "kind": "build",
+    "tags": [
+      "rust",
+      "avx2",
+      "cpu"
+    ],
+    "requires": {
+      "cpu_arch": "x86_64",
+      "min_ram_gb": null,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "RUSTFLAGS": "-C target-cpu=native"
+    },
+    "source": "builtin",
+    "notes": "Lets LLVM use AVX2/FMA/BMI2; only safe when the binary stays on this machine."
+  },
+  {
+    "id": "java-minecraft-jvm",
+    "name": "Minecraft JVM flags (G1, 4 GB heap)",
+    "version": 1,
+    "kind": "runtime",
+    "tags": [
+      "java",
+      "minecraft",
+      "jvm"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": 8,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "-XX:+ParallelRefProcEnabled": "parallel reference processing",
+      "-XX:+UseG1GC": "G1 collector",
+      "-XX:MaxGCPauseMillis=50": "pause target",
+      "-Xms2G": "initial heap",
+      "-Xmx4G": "maximum heap"
+    },
+    "source": "builtin",
+    "notes": "Moderate heap with G1; leave headroom for the OS and the GPU driver."
+  },
+  {
+    "id": "java-low-latency-gc",
+    "name": "JVM low-latency GC (ZGC)",
+    "version": 1,
+    "kind": "runtime",
+    "tags": [
+      "java",
+      "jvm",
+      "low-latency"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": 16,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "-XX:+UseZGC": "ZGC collector",
+      "-XX:+ZGenerational": "generational ZGC",
+      "-Xmx8G": "maximum heap"
+    },
+    "source": "builtin",
+    "notes": "For servers where pause time matters more than throughput."
+  },
+  {
+    "id": "llm-qwen-05b-cpu",
+    "name": "Qwen2.5-0.5B CPU layout",
+    "version": 1,
+    "kind": "llm",
+    "tags": [
+      "llm",
+      "cpu",
+      "avx2"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": 8,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "backend": "cpu",
+      "ctx": "2048",
+      "kv-quant": "q8_0",
+      "threads": "0"
+    },
+    "source": "builtin",
+    "notes": "Measured on this machine; `threads=0` resolves to all logical cores."
+  },
+  {
+    "id": "llm-wgpu-resident",
+    "name": "wgpu GPU-resident weights",
+    "version": 1,
+    "kind": "llm",
+    "tags": [
+      "llm",
+      "gpu",
+      "wgpu"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": null,
+      "gpu": "nvidia",
+      "min_cores": null
+    },
+    "settings": {
+      "backend": "wgpu",
+      "gpu-layers": "auto"
+    },
+    "source": "builtin",
+    "notes": "Keeps quantized weights in GPU storage buffers; requires a working wgpu adapter."
+  },
+  {
+    "id": "ue5-fortnite-latency",
+    "name": "Fortnite / UE5 latency preset",
+    "version": 1,
+    "kind": "game",
+    "tags": [
+      "game",
+      "ue5",
+      "fortnite"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": null,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "frame-cap": "monitor_hz - 2",
+      "nvidia-low-latency": "ultra",
+      "shader-cache": "enabled",
+      "tsr": "quality",
+      "vsync": "off"
+    },
+    "source": "builtin",
+    "notes": "Settings only: no injection, no memory access, no anti-cheat interaction."
+  },
+  {
+    "id": "gta4-dxvk",
+    "name": "GTA IV through DXVK",
+    "version": 1,
+    "kind": "game",
+    "tags": [
+      "game",
+      "dxvk",
+      "gta4"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": null,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "commandline": "-norestrictions -nomemrestrict",
+      "dxvk-hud": "off",
+      "shader-cache": "dxvk state cache on"
+    },
+    "source": "builtin",
+    "notes": "DXVK translates D3D9 to Vulkan; verify the game's own EULA and launcher."
+  },
+  {
+    "id": "vr-wifi-streaming",
+    "name": "VR Wi-Fi streaming profile",
+    "version": 1,
+    "kind": "game",
+    "tags": [
+      "game",
+      "vr",
+      "network"
+    ],
+    "requires": {
+      "cpu_arch": null,
+      "min_ram_gb": null,
+      "gpu": null,
+      "min_cores": null
+    },
+    "settings": {
+      "bitrate": "80-120 Mbps",
+      "codec": "H.264 or HEVC",
+      "power-plan": "high performance",
+      "wifi": "5 GHz, dedicated SSID"
+    },
+    "source": "builtin",
+    "notes": "Network and power settings only; measured by `lb tune bench-log`."
+  }
+]
