@@ -55,6 +55,7 @@ h1{font-size:clamp(44px,12.6vw,196px);line-height:.84;font-weight:900;letter-spa
 .cta{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px}
 .fine{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--mut)}
 .fine.early{margin-top:10px}.fine.early .tag{margin-right:6px}
+.dl-info{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--mut)}.dl-info a{text-decoration:underline;text-underline-offset:3px}.dl-info+.fine{margin-top:10px}.dl-card{margin-top:4px}.end-dl{display:flex;flex-direction:column;align-items:flex-start;gap:18px}.end-dl .dl-info{margin:0;color:#000}
 @media (max-width:960px){.fine.early{margin-bottom:36px}}
 
 /* terminal */
