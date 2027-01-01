@@ -54,6 +54,8 @@ h1{font-size:clamp(44px,12.6vw,196px);line-height:.84;font-weight:900;letter-spa
 .lede{max-width:34em;font-size:clamp(17px,1.4vw,21px);color:#d6d6d6}
 .cta{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px}
 .fine{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--mut)}
+.fine.early{margin-top:10px}.fine.early .tag{margin-right:6px}
+@media (max-width:960px){.fine.early{margin-bottom:36px}}
 
 /* terminal */
 .term{background:var(--panel);border:2px solid var(--fg);box-shadow:10px 10px 0 var(--red);font-family:var(--mono);font-size:14px;position:relative;z-index:1}
